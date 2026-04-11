@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageIndex Demo</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="page-shell">
+    <header class="hero">
+        <div>
+            <p class="eyebrow">PageIndex Demo</p>
+            <h1>结构化召回前后端示例</h1>
+            <p class="hero-copy">
+                这个页面直接调用测试目录里的 Java demo 服务。你可以加载示例文档或粘贴自己的文本，
+                然后构建 PageIndex，并查看纯召回结果。
+            </p>
+        </div>
+        <div class="hero-card">
+            <div class="stat">
+                <span>Channel</span>
+                <strong>PageIndex</strong>
+            </div>
+            <div class="stat">
+                <span>Mode</span>
+                <strong>Pure Retrieval</strong>
+            </div>
+            <div class="stat">
+                <span>Output</span>
+                <strong>Ranked Sections</strong>
+            </div>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel">
+            <div class="panel-header">
+                <h2>1. 准备文档</h2>
+                <p>上传 Markdown 文件，或加载内置 Markdown 示例，然后构建索引。</p>
+            </div>
+
+            <div class="sample-bar">
+                <span>内置 Markdown 示例</span>
+                <div id="sample-buttons" class="chip-row"></div>
+            </div>
+
+            <label class="field">
+                <span>Markdown File</span>
+                <input id="markdown-file" type="file" accept=".md,.markdown,text/markdown">
+            </label>
+
+            <label class="field">
+                <span>Document ID</span>
+                <input id="document-id" type="text" value="demo-doc">
+            </label>
+
+            <label class="field">
+                <span>Markdown Preview</span>
+                <textarea id="document-text" placeholder="上传 .md 文件后，这里会显示 Markdown 预览" readonly></textarea>
+            </label>
+
+            <div class="action-row">
+                <button id="build-index" class="primary">构建 Index</button>
+                <span id="build-status" class="hint">请上传 Markdown 文件或加载示例</span>
+            </div>
+
+            <div id="index-summary" class="summary-card hidden"></div>
+            <div id="toc-view" class="toc-view hidden"></div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>2. 执行召回</h2>
+                <p>输入查询，查看 PageIndex 返回的 section 候选。</p>
+            </div>
+
+            <div class="query-grid">
+                <label class="field">
+                    <span>Query</span>
+                    <input id="query-text" type="text" value="markdown upload workflow">
+                </label>
+
+                <label class="field small">
+                    <span>Top K</span>
+                    <input id="top-k" type="number" min="1" max="20" value="5">
+                </label>
+            </div>
+
+            <div class="action-row">
+                <button id="run-query" class="primary" disabled>运行召回</button>
+                <span id="query-status" class="hint">请先构建索引</span>
+            </div>
+
+            <div id="results" class="results"></div>
+        </section>
+    </main>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
